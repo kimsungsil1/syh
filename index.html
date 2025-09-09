@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>손요한 교회</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f9f9f9; color:#333; }
+    header { background:#004080; color:#fff; padding:20px; text-align:center; }
+    nav { display:flex; justify-content:center; gap:20px; margin-top:10px; }
+    nav button { background:#fff; border:none; padding:5px 10px; cursor:pointer; border-radius:5px; }
+    .section { padding:40px 20px; max-width:1000px; margin:auto; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:20px; }
+    .card { background:#fff; border-radius:10px; padding:20px; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+    .card img { width:100%; border-radius:10px; }
+    footer { background:#004080; color:#fff; text-align:center; padding:20px; margin-top:40px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="title">손요한 교회</h1>
+    <nav>
+      <button onclick="setLang('ko')">한국어</button>
+      <button onclick="setLang('en')">English</button>
+      <button onclick="setLang('zh')">中文</button>
+    </nav>
+  </header>
+
+  <div class="section">
+    <h2 id="intro-title">교회 소개</h2>
+    <p id="intro-text">
+      손요한 교회는 사랑과 믿음으로 지역사회를 섬기며, 하나님 나라의 확장을 위해 함께 기도하고 성장하는 공동체입니다.
+    </p>
+  </div>
+
+  <div class="section">
+    <h2 id="worship-title">예배 안내</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="https://source.unsplash.com/800x600/?church" alt="예배">
+        <h3 id="worship-sunday">주일 예배</h3>
+        <p>주일 오전 11시</p>
+      </div>
+      <div class="card">
+        <img src="https://source.unsplash.com/800x600/?bible" alt="성경">
+        <h3 id="worship-wed">수요 예배</h3>
+        <p>수요일 오후 7시</p>
+      </div>
+      <div class="card">
+        <img src="https://source.unsplash.com/800x600/?prayer" alt="기도">
+        <h3 id="worship-pray">기도 모임</h3>
+        <p>금요일 오후 8시</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 id="gallery-title">갤러리</h2>
+    <div class="cards">
+      <div class="card"><img src="https://source.unsplash.com/800x600/?worship" alt="worship"></div>
+      <div class="card"><img src="https://source.unsplash.com/800x600/?community" alt="community"></div>
+      <div class="card"><img src="https://source.unsplash.com/800x600/?choir" alt="choir"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 id="contact-title">연락처</h2>
+    <p id="contact-text">
+      주소: 서울특별시 강남구 언주로 123<br>
+      전화: 02-123-4567<br>
+      이메일: info@sonchurch.org
+    </p>
+  </div>
+
+  <footer>
+    <p>© 2025 손요한 교회. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const content = {
+      ko: {
+        title: "손요한 교회",
+        introTitle: "교회 소개",
+        introText: "손요한 교회는 사랑과 믿음으로 지역사회를 섬기며, 하나님 나라의 확장을 위해 함께 기도하고 성장하는 공동체입니다.",
+        worshipTitle: "예배 안내",
+        worshipSunday: "주일 예배",
+        worshipWed: "수요 예배",
+        worshipPray: "기도 모임",
+        galleryTitle: "갤러리",
+        contactTitle: "연락처",
+        contactText: "주소: 서울특별시 강남구 언주로 123<br>전화: 02-123-4567<br>이메일: info@sonchurch.org"
+      },
+      en: {
+        title: "Son Yohan Church",
+        introTitle: "About Us",
+        introText: "Son Yohan Church serves the community with love and faith, praying and growing together for the expansion of God's kingdom.",
+        worshipTitle: "Worship Schedule",
+        worshipSunday: "Sunday Service",
+        worshipWed: "Wednesday Service",
+        worshipPray: "Prayer Meeting",
+        galleryTitle: "Gallery",
+        contactTitle: "Contact",
+        contactText: "Address: 123 Eonju-ro, Gangnam-gu, Seoul<br>Phone: +82-2-123-4567<br>Email: info@sonchurch.org"
+      },
+      zh: {
+        title: "孙约翰教会",
+        introTitle: "教会介绍",
+        introText: "孙约翰教会以爱与信仰服务社区，为了神国的扩展，我们一起祷告和成长。",
+        worshipTitle: "礼拜时间",
+        worshipSunday: "主日礼拜",
+        worshipWed: "周三礼拜",
+        worshipPray: "祷告聚会",
+        galleryTitle: "画廊",
+        contactTitle: "联系方式",
+        contactText: "地址: 首尔市江南区彦州路123<br>电话: +82-2-123-4567<br>邮箱: info@sonchurch.org"
+      }
+    };
+
+    function setLang(lang) {
+      document.getElementById("title").innerHTML = content[lang].title;
+      document.getElementById("intro-title").innerHTML = content[lang].introTitle;
+      document.getElementById("intro-text").innerHTML = content[lang].introText;
+      document.getElementById("worship-title").innerHTML = content[lang].worshipTitle;
+      document.getElementById("worship-sunday").innerHTML = content[lang].worshipSunday;
+      document.getElementById("worship-wed").innerHTML = content[lang].worshipWed;
+      document.getElementById("worship-pray").innerHTML = content[lang].worshipPray;
+      document.getElementById("gallery-title").innerHTML = content[lang].galleryTitle;
+      document.getElementById("contact-title").innerHTML = content[lang].contactTitle;
+      document.getElementById("contact-text").innerHTML = content[lang].contactText;
+    }
+  </script>
+</body>
+</html>
